@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <title>style</title>
+  </head>
+  <body>
+    <p>/* RESET ET BASE */<br>
+      * {<br>
+      &nbsp;&nbsp;&nbsp; margin: 0;<br>
+      &nbsp;&nbsp;&nbsp; padding: 0;<br>
+      &nbsp;&nbsp;&nbsp; box-sizing: border-box;<br>
+      }<br>
+      <br>
+      body {<br>
+      &nbsp;&nbsp;&nbsp; font-family: 'Times New Roman', serif;<br>
+      &nbsp;&nbsp;&nbsp; line-height: 1.6;<br>
+      &nbsp;&nbsp;&nbsp; color: #333;<br>
+      &nbsp;&nbsp;&nbsp; background-color: #f4f4f4;<br>
+      }<br>
+      <br>
+      /* HEADER ET NAVIGATION */<br>
+      header {<br>
+      &nbsp;&nbsp;&nbsp; background: linear-gradient(135deg, #2c3e50, #27ae60);<br>
+      &nbsp;&nbsp;&nbsp; color: white;<br>
+      &nbsp;&nbsp;&nbsp; padding: 2rem;<br>
+      &nbsp;&nbsp;&nbsp; text-align: center;<br>
+      }<br>
+      <br>
+      header h1 {<br>
+      &nbsp;&nbsp;&nbsp; font-size: 2.5rem;<br>
+      &nbsp;&nbsp;&nbsp; margin-bottom: 0.5rem;<br>
+      }<br>
+      <br>
+      .sous-titre {<br>
+      &nbsp;&nbsp;&nbsp; font-size: 1.2rem;<br>
+      &nbsp;&nbsp;&nbsp; opacity: 0.9;<br>
+      &nbsp;&nbsp;&nbsp; margin-bottom: 1.5rem;<br>
+      }<br>
+      <br>
+      nav {<br>
+      &nbsp;&nbsp;&nbsp; background-color: #34495e;<br>
+      &nbsp;&nbsp;&nbsp; padding: 1rem 0;<br>
+      }<br>
+      <br>
+      nav ul {<br>
+      &nbsp;&nbsp;&nbsp; list-style: none;<br>
+      &nbsp;&nbsp;&nbsp; display: flex;<br>
+      &nbsp;&nbsp;&nbsp; justify-content: center;<br>
+      &nbsp;&nbsp;&nbsp; gap: 2rem;<br>
+      &nbsp;&nbsp;&nbsp; max-width: 1200px;<br>
+      &nbsp;&nbsp;&nbsp; margin: 0 auto;<br>
+      }<br>
+      <br>
+      nav a {<br>
+      &nbsp;&nbsp;&nbsp; color: white;<br>
+      &nbsp;&nbsp;&nbsp; text-decoration: none;<br>
+      &nbsp;&nbsp;&nbsp; font-weight: bold;<br>
+      &nbsp;&nbsp;&nbsp; padding: 0.5rem 1rem;<br>
+      &nbsp;&nbsp;&nbsp; border-radius: 5px;<br>
+      &nbsp;&nbsp;&nbsp; transition: background-color 0.3s;<br>
+      }<br>
+      <br>
+      nav a:hover {<br>
+      &nbsp;&nbsp;&nbsp; background-color: #27ae60;<br>
+      }<br>
+      <br>
+      /* MAIN CONTENT */<br>
+      main {<br>
+      &nbsp;&nbsp;&nbsp; max-width: 1200px;<br>
+      &nbsp;&nbsp;&nbsp; margin: 2rem auto;<br>
+      &nbsp;&nbsp;&nbsp; padding: 0 1rem;<br>
+      }<br>
+      <br>
+      /* PAGE ACCUEIL */<br>
+      .presentation {<br>
+      &nbsp;&nbsp;&nbsp; background: white;<br>
+      &nbsp;&nbsp;&nbsp; padding: 2rem;<br>
+      &nbsp;&nbsp;&nbsp; border-radius: 10px;<br>
+      &nbsp;&nbsp;&nbsp; margin-bottom: 2rem;<br>
+      &nbsp;&nbsp;&nbsp; box-shadow: 0 2px 5px rgba(0,0,0,0.1);<br>
+      }<br>
+      <br>
+      .niveaux-accueil {<br>
+      &nbsp;&nbsp;&nbsp; display: grid;<br>
+      &nbsp;&nbsp;&nbsp; grid-template-columns: repeat(auto-fit, minmax(300px,
+      1fr));<br>
+      &nbsp;&nbsp;&nbsp; gap: 2rem;<br>
+      }<br>
+      <br>
+      .carte-niveau {<br>
+      &nbsp;&nbsp;&nbsp; background: white;<br>
+      &nbsp;&nbsp;&nbsp; padding: 2rem;<br>
+      &nbsp;&nbsp;&nbsp; border-radius: 10px;<br>
+      &nbsp;&nbsp;&nbsp; text-align: center;<br>
+      &nbsp;&nbsp;&nbsp; box-shadow: 0 2px 5px rgba(0,0,0,0.1);<br>
+      &nbsp;&nbsp;&nbsp; transition: transform 0.3s;<br>
+      }<br>
+      <br>
+      .carte-niveau:hover {<br>
+      &nbsp;&nbsp;&nbsp; transform: translateY(-5px);<br>
+      }<br>
+      <br>
+      .carte-niveau h3 {<br>
+      &nbsp;&nbsp;&nbsp; color: #27ae60;<br>
+      &nbsp;&nbsp;&nbsp; margin-bottom: 1rem;<br>
+      &nbsp;&nbsp;&nbsp; font-size: 1.5rem;<br>
+      }<br>
+      <br>
+      .carte-niveau p {<br>
+      &nbsp;&nbsp;&nbsp; margin-bottom: 1.5rem;<br>
+      &nbsp;&nbsp;&nbsp; color: #666;<br>
+      }<br>
+      <br>
+      .btn {<br>
+      &nbsp;&nbsp;&nbsp; display: inline-block;<br>
+      &nbsp;&nbsp;&nbsp; background: #27ae60;<br>
+      &nbsp;&nbsp;&nbsp; color: white;<br>
+      &nbsp;&nbsp;&nbsp; padding: 0.8rem 1.5rem;<br>
+      &nbsp;&nbsp;&nbsp; text-decoration: none;<br>
+      &nbsp;&nbsp;&nbsp; border-radius: 5px;<br>
+      &nbsp;&nbsp;&nbsp; font-weight: bold;<br>
+      &nbsp;&nbsp;&nbsp; transition: background-color 0.3s;<br>
+      }<br>
+      <br>
+      .btn:hover {<br>
+      &nbsp;&nbsp;&nbsp; background: #2c3e50;<br>
+      }<br>
+      <br>
+      /* FOOTER */<br>
+      footer {<br>
+      &nbsp;&nbsp;&nbsp; background: #34495e;<br>
+      &nbsp;&nbsp;&nbsp; color: white;<br>
+      &nbsp;&nbsp;&nbsp; text-align: center;<br>
+      &nbsp;&nbsp;&nbsp; padding: 1rem;<br>
+      &nbsp;&nbsp;&nbsp; margin-top: 2rem;<br>
+      }</p>
+  </body>
+</html>

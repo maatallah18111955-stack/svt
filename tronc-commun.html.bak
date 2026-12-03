@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tronc commun - SVT Maroc</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Styles supplémentaires spécifiques au tableau */
+        .programme-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .programme-table th {
+            background: #1e3c72;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .programme-table td {
+            padding: 1rem;
+            border: 1px solid #dee2e6;
+            vertical-align: top;
+        }
+        
+        .programme-table tr:hover {
+            background-color: rgba(39, 174, 96, 0.05);
+        }
+        
+        .section-scientifique {
+            border-left: 4px solid #2ecc71;
+        }
+        
+        .section-lettres {
+            border-left: 4px solid #f1c40f;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .badge-s1 {
+            background: #27ae60;
+        }
+        
+        .badge-s2 {
+            background: #1e3c72;
+        }
+        
+        .pdf-link {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        .pdf-link:hover {
+            text-decoration: underline;
+        }
+        
+        .chapitre-liste {
+            margin: 0;
+            padding-left: 1.2rem;
+        }
+        
+        .chapitre-liste li {
+            margin-bottom: 0.3rem;
+        }
+        
+        .chapitre-liste ul {
+            margin-top: 0.3rem;
+            margin-left: 1.5rem;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        /* Version mobile */
+        @media screen and (max-width: 768px) {
+            .programme-table {
+                font-size: 0.9rem;
+            }
+            
+            .programme-table td {
+                padding: 0.8rem;
+            }
+            
+            .badge {
+                font-size: 0.8rem;
+                padding: 0.2rem 0.6rem;
+            }
+        }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Sciences de la Vie et de la Terre</h1>
+      <p class="sous-titre">Programme marocain - Tronc commun</p>
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="tronc-commun.html" class="active">Tronc commun</a></li>
+          <li><a href="premiere-bac.html">Première Bac</a></li>
+          <li><a href="deuxieme-bac.html">Deuxième Bac</a></li>
+          <li><a href="ressources.html">Ressources PDF</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <h2>Tronc commun</h2>
+      <!-- Section Scientifique -->
+      <div class="table-container">
+        <h3 style="color: #27ae60; margin-bottom: 1rem;"> Section Scientifique</h3>
+        <table class="programme-table">
+          <thead>
+            <tr>
+              <th>Semestre</th>
+              <th>Unité à enseigner</th>
+              <th>Chapitres à enseigner</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Semestre 1 - Scientifique -->
+            <tr class="section-scientifique">
+              <td><span class="badge badge-s1">Semestre 1</span></td>
+              <td><strong>Science de l'environnement (Écologie)</strong></td>
+              <td>
+                <ul class="chapitre-liste">
+                  <li>Sortie écologique (<a href="file:///E:/site-svt/pdf/Tronc-commun/tronc-commun%20scientifique/Quelques%20techniques%20du%20terrain%20appliqu%C3%A9es%20en%20%C3%A9cologie/SBCO-Lahondere-Phytosociologie.pdf">PDF1a</a><span
+                      style="color: #0000ee;"></span>)Quelques techniques du
+                    terrain2(<span style="color: #0000ee;"><a href="file:///E:/site-svt/pdf/Tronc-commun/tronc-commun%20scientifique/Quelques%20techniques%20du%20terrain%20appliqu%C3%A9es%20en%20%C3%A9cologie/quelques%20techniques%20du%20terrain%20appliqu%C3%A9es%20en%20%C3%A9cologie.pdf">PDF1b</a></span>)</li>
+                  <li> Les facteurs édaphiques et leurs relations avec les êtres
+                    vivants <span style="color: #0000ee;">(<a href="file:///E:/site-svt/pdf/Tronc-commun/tronc-commun%20scientifique/Les%20relations%20entre%20les%20facteurs%20%C3%A9daphiques%20et%20la%20r%C3%A9partition%20des%20etres%20vivants/Les%20relations%20entre%20les%20facteurs%20%C3%A9daphiques%20et%20la%20r%C3%A9partition%20des%20etres%20vivants.pdf">PDF2</a>)<br>
+                    </span></li>
+                  <li>Les facteurs climatiques et leurs relations avec les êtres
+                    vivants (<a href="file:///E:/site-svt/pdf/Tronc-commun/tronc-commun%20scientifique/Les%20facteurs%20climatiques%20et%20leurs%20relations%20avec%20les%20etres%20vivants/Les%20facteurs%20climatiques%20et%20leurs%20relations%20avec%20les%20etres%20vivants.pdf">PDF3</a>)</li>
+                  <li>Flux de la matière et flux de l'énergie dans l'écosystème
+                    (<a href="file:///E:/site-svt/pdf/Tronc-commun/tronc-commun%20scientifique/Flux%20de%20la%20mati%C3%A8re%20et%20de%20l%27%C3%A9n%C3%A9rgie%20dans%20l%27%C3%A9cosyst%C3%A8me/Flux%20de%20la%20mati%C3%A8re%20et%20de%20l%27%C3%A9n%C3%A9rgie%20dans%20l%27%C3%A9cosyst%C3%A8me%20-%20Copie.pdf">PDF4)</a></li>
+                  <li>Les équilibres naturels (<a href="file:///E:/site-svt/pdf/Tronc-commun/tronc-commun%20scientifique/Equilibres%20naturels/Equilibres%20naturels.pdf">PDF5</a>)</li>
+                </ul>
+              </td>
+            </tr>
+            <!-- Semestre 2 - Scientifique -->
+            <tr class="section-scientifique">
+              <td><span class="badge badge-s2">Semestre 2</span></td>
+              <td><strong>La reproduction chez les plantes</strong></td>
+              <td>
+                <ul class="chapitre-liste">
+                  <li> <strong>(reproduction sexuée des plantes à fleurs :)</strong>
+                    <ul>
+                      <li>La reproduction chez les angiospermes (<a href="file:///E:/site-svt/pdf/Tronc-commun/tronc-commun%20scientifique/La%20reproduction%20sexu%C3%A9e%20des%20angiospermes/La%20reproduction%20sexu%C3%A9e%20des%20angiospermes.pdf">PDF6</a>)</li>
+                      <li>La reproduction chez les gymnospermes (<a href="file:///E:/site-svt/pdf/Tronc-commun/tronc-commun%20scientifique/La%20reproducton%20sexu%C3%A9e%20chez%20les%20gymnospermes/La%20reproducton%20sexu%C3%A9e%20chez%20les%20gymnospermes.pdf">PDF7</a>)</li>
+                    </ul>
+                  </li>
+                  <li> <strong>La reproduction sexuée des plantes sans fleurs :</strong>
+                    <ul>
+                      <li>Chez les algues</li>
+                      <li>Chez une fougère et chez une mousse</li>
+                    </ul>
+                  </li>
+                  <li>Cycles de développement des plantes</li>
+                  <li>La reproduction asexuée</li>
+                  <li>La modification génétique des plantes (PGM)</li>
+                  <li>Classification des plantes</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Section Lettres -->
+      <div class="table-container" style="margin-top: 3rem;">
+        <h3 style="color: #f1c40f; margin-bottom: 1rem;"> Section Lettres et
+          Sciences humaines</h3>
+        <table class="programme-table">
+          <thead>
+            <tr>
+              <th>Semestre</th>
+              <th>Unité à enseigner</th>
+              <th>Chapitres à enseigner</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Semestre 1 - Lettres -->
+            <tr class="section-lettres">
+              <td><span class="badge badge-s1">Semestre 1</span></td>
+              <td><strong>L'eau : Source de vie</strong></td>
+              <td>
+                <ul class="chapitre-liste">
+                  <li>Exploitation des eaux et leurs pollutions</li>
+                  <li>Formation des réserves en eau</li>
+                  <li>L'eau potable : Nouvelles techniques de traitement des
+                    eaux</li>
+                  <li>Cycle de l'eau</li>
+                </ul>
+              </td>
+            </tr>
+            <!-- Semestre 2 - Lettres -->
+            <tr class="section-lettres">
+              <td><span class="badge badge-s2">Semestre 2</span></td>
+              <td><strong>L'Homme et l'environnement</strong></td>
+              <td>
+                <ul class="chapitre-liste">
+                  <li>Quelques aspects de déséquilibres naturels</li>
+                  <li>Préservation des équilibres naturels</li>
+                  <li>La santé et l'environnement</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Note sur les PDF -->
+      <div class="presentation" style="margin-top: 2rem; background: #f8f9fa;">
+        <h4> Téléchargement des ressources</h4>
+        <p>Les chapitres marqués avec <span class="pdf-link" style="display: inline;">PDF</span>
+          sont disponibles en format téléchargeable.</p>
+        <p style="font-size: 0.9rem; color: #666;">Assurez-vous que les fichiers
+          PDF sont placés dans le dossier "pdf/" à la racine du site.</p>
+      </div>
+    </main>
+    <footer>
+      <p>© 2025 - Programme SVT Maroc. Tous droits réservés.</p>
+      <p>Conforme au programme officiel du ministère de l'Éducation nationale du
+        Maroc.</p>
+    </footer>
+    <script>
+        // Marquer le lien actif dans la navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop();
+            document.querySelectorAll('nav a').forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+  </body>
+</html>
