@@ -1,0 +1,443 @@
+/* ===== VARIABLES ET RESET ===== */
+:root {
+    /* Palette principale */
+    --primary-dark: #1e3c72;    /* Bleu foncé - titres principaux */
+    --primary-medium: #2a5298;   /* Bleu moyen - navigation */
+    --primary-light: #4a7db5;    /* Bleu clair - survol */
+    
+    --secondary-green: #27ae60;  /* Vert - accents SVT */
+    --secondary-orange: #f39c12; /* Orange - alertes/important */
+    --secondary-red: #e74c3c;     /* Rouge - erreurs/attention */
+    
+    /* Couleurs fonctionnelles */
+    --bg-light: #f8f9fa;          /* Fond clair */
+    --bg-white: #ffffff;           /* Fond blanc */
+    --text-dark: #2c3e50;          /* Texte principal */
+    --text-light: #6c757d;         /* Texte secondaire */
+    --border-color: #dee2e6;       /* Bordures */
+    
+    /* Couleurs spécifiques aux sections */
+    --scientifique: #2ecc71;       /* Vert pour section scientifique */
+    --lettres: #f1c40f;            /* Jaune pour lettres */
+    --svt: #3498db;                /* Bleu pour SVT */
+    --physique: #9b59b6;            /* Violet pour sciences physiques */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Times New Roman', serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+}
+
+/* ===== TYPOGRAPHIE ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    color: var(--bg-white);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+h2 {
+    font-size: 2rem;
+    color: var(--primary-dark);
+    border-bottom: 3px solid var(--secondary-green);
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+    color: var(--primary-medium);
+}
+
+/* ===== HEADER ET NAVIGATION ===== */
+header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--secondary-green));
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.sous-titre {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+nav {
+    background-color: var(--primary-medium);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: white;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 80%;
+}
+
+nav a:hover {
+    background-color: var(--primary-light);
+}
+
+/* ===== MAIN CONTENT ===== */
+main {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 2rem;
+}
+
+/* ===== BOUTONS ===== */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--secondary-green);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn-secondary {
+    background: var(--primary-medium);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+/* ===== CARDS POUR L'ACCUEIL ===== */
+.niveaux-accueil {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.carte-niveau {
+    background: var(--bg-white);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.carte-niveau::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--secondary-green), var(--primary-light));
+}
+
+.carte-niveau:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.carte-niveau h3 {
+    color: var(--primary-dark);
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+}
+
+.carte-niveau p {
+    margin-bottom: 2rem;
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+/* ===== TABLEAUX PÉDAGOGIQUES ===== */
+.table-container {
+    overflow-x: auto;
+    margin: 2rem 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-white);
+    font-size: 0.95rem;
+}
+
+th {
+    background: var(--primary-dark);
+    color: white;
+    font-weight: 600;
+    padding: 1rem;
+    text-align: left;
+    border: 1px solid var(--primary-light);
+}
+
+td {
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    vertical-align: top;
+}
+
+tr:hover {
+    background-color: rgba(39, 174, 96, 0.05);
+}
+
+/* Classes pour les différentes sections */
+.section-scientifique {
+    background-color: rgba(46, 204, 113, 0.1);
+    border-left: 4px solid var(--scientifique);
+}
+
+.section-lettres {
+    background-color: rgba(241, 196, 15, 0.1);
+    border-left: 4px solid var(--lettres);
+}
+
+.section-svt {
+    background-color: rgba(52, 152, 219, 0.1);
+    border-left: 4px solid var(--svt);
+}
+
+.section-physique {
+    background-color: rgba(155, 89, 182, 0.1);
+    border-left: 4px solid var(--physique);
+}
+
+/* Badges pour les semestres */
+.badge {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-s1 {
+    background: var(--secondary-green);
+    color: white;
+}
+
+.badge-s2 {
+    background: var(--primary-medium);
+    color: white;
+}
+
+/* Liens PDF */
+.pdf-link {
+    color: var(--secondary-red);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pdf-link:hover {
+    text-decoration: underline;
+}
+
+.pdf-link::before {
+    content: '📄';
+    font-size: 1.2rem;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: var(--primary-dark);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .niveaux-accueil {
+        grid-template-columns: 1fr;
+    }
+    
+    table {
+        font-size: 0.85rem;
+    }
+    
+    td, th {
+        padding: 0.5rem;
+    }
+}/* ===== ICÔNES ET ILLUSTRATIONS ===== */
+.icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+}
+
+/* États de survol pour les lignes de tableau */
+tr {
+    transition: background-color 0.3s ease;
+}
+
+/* Animation pour les cartes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.carte-niveau {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Style pour les titres de sections dans les tableaux */
+.section-title {
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-medium));
+    color: white;
+    font-weight: bold;
+}
+
+/* Pied de page avec mentions légales */
+footer {
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--secondary-green), var(--primary-light), var(--secondary-green));
+}
+/* Styles de base */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    transition: background-color 0.3s;
+}
+
+h1 {
+    color: #1e3c72;
+}
+
+/* Indicateur de taille d'écran (invisible normalement) */
+.screen-size {
+    display: none;
+}
+
+/* ORDINATEUR (par défaut) */
+body {
+    background-color: white;
+}
+
+/* TABLETTE (entre 481px et 768px) */
+@media screen and (max-width: 768px) {
+    body {
+        background-color: #fff3cd;  /* Jaune clair */
+    }
+    h1 {
+        font-size: 28px;
+    }
+}
+
+/* MOBILE (moins de 480px) */
+@media screen and (max-width: 480px) {
+    body {
+        background-color: #d4edda;  /* Vert clair */
+    }
+    h1 {
+        font-size: 22px;
+    }
+}
+
+/* Pour voir la taille actuelle (ajoutez ça dans votre HTML pour tester) */
+.screen-size {
+    display: block;
+    padding: 10px;
+    background: #333;
+    color: white;
+    text-align: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}

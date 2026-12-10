@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Première Bac - SVT Maroc</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Styles spécifiques à la page Première Bac */
+        :root {
+            --primary-blue: #1e3c72;
+            --primary-green: #27ae60;
+            --accent-orange: #FFAE00;
+            --bg-light: #f8f9fa;
+            --text-dark: #333;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        
+        /* En-tête et navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: white;
+            padding: 2rem 2rem 0 2rem;
+        }
+        
+        header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+            color: white;
+        }
+        
+        .sous-titre {
+            color: rgba(255,255,255,0.9);
+            font-style: italic;
+            margin: 0 0 1rem 0;
+        }
+        
+        nav {
+            background-color: rgba(0,0,0,0.2);
+            padding: 0.8rem 0;
+            margin-top: 1rem;
+        }
+        
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background-color: var(--accent-orange);
+            color: var(--primary-blue);
+        }
+        
+        nav ul li a[href="premiere-bac.html"] {
+            background-color: var(--accent-orange);
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+        
+        /* Contenu principal */
+        main {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        h2 {
+            text-align: center;
+            color: var(--primary-blue);
+            margin: 2rem 0;
+            font-size: 2rem;
+            border-bottom: 3px solid var(--primary-green);
+            padding-bottom: 0.5rem;
+        }
+        
+        /* Conteneur du tableau */
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            background: white;
+        }
+        
+        /* Style du tableau */
+        .programme-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+        
+        .programme-table th {
+            background: var(--primary-blue);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            border: 1px solid #457b9d;
+        }
+        
+        .programme-table td {
+            padding: 1rem;
+            border: 1px solid #dee2e6;
+            vertical-align: top;
+        }
+        
+        /* Sections colorées */
+        .section-scientifique {
+            background-color: rgba(46, 204, 113, 0.05);
+            border-left: 4px solid #2ecc71;
+        }
+        
+        .section-maths {
+            background-color: rgba(52, 152, 219, 0.05);
+            border-left: 4px solid #3498db;
+        }
+        
+        .section-lettres {
+            background-color: rgba(241, 196, 15, 0.05);
+            border-left: 4px solid #f1c40f;
+        }
+        
+        /* Badges pour les semestres - CORRECTION ICI */
+        .semestre-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            white-space: nowrap;
+        }
+        
+        .badge-s1 {
+            background: #27ae60;
+        }
+        
+        .badge-s2 {
+            background: #e67e22;
+        }
+        
+        .semestre-texte {
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+        
+        /* Titres d'unités */
+        .unite-titre {
+            font-weight: bold;
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Liste des chapitres */
+        .chapitre-liste {
+            margin: 0;
+            padding-left: 1.2rem;
+        }
+        
+        .chapitre-liste li {
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        /* Liens PDF */
+        .pdf-link {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            padding: 0.2rem 0.5rem;
+            background: #f8f9fa;
+            border-radius: 3px;
+            font-size: 0.9rem;
+        }
+        
+        .pdf-link:hover {
+            background: #e74c3c;
+            color: white;
+            text-decoration: none;
+        }
+        
+        /* Note d'information */
+        .info-note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 2rem 0;
+            border-radius: 5px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        /* Version mobile */
+        @media screen and (max-width: 768px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            main {
+                padding: 0 1rem;
+            }
+            
+            .programme-table {
+                font-size: 0.85rem;
+            }
+            
+            .programme-table td {
+                padding: 0.8rem;
+            }
+            
+            .badge {
+                font-size: 0.75rem;
+                padding: 0.2rem 0.5rem;
+            }
+            
+            .semestre-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Sciences de la Vie et de la Terre</h1>
+      <p class="sous-titre">Programme marocain - 1ère Bac</p>
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="tronc-commun.html">Tronc commun</a></li>
+          <li><a href="premiere-bac.html">Première Bac</a></li>
+          <li><a href="deuxieme-bac.html">Deuxième Bac</a></li>
+          <li><a href="ressources.html">Ressources PDF</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <h2>📚 PROGRAMME DE LA PREMIÈRE BAC</h2>
+      <!-- Section Sciences Expérimentales -->
+      <div class="table-container">
+        <h3 style="color: #2ecc71; margin: 1rem; padding-top: 1rem;">🔬 Série
+          Sciences Expérimentales</h3>
+        <table class="programme-table">
+          <thead>
+            <tr>
+              <th>Semestre</th>
+              <th>Unité à enseigner</th>
+              <th>Chapitres à enseigner</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Semestre 1 - CORRECTION : badge et texte sur la même ligne -->
+            <tr class="section-scientifique">
+              <td>
+                <div class="semestre-container"> <span class="badge badge-s1">Semestre
+                    1</span> </div>
+              </td>
+              <td><strong>Unité 1 : Phénomènes géologiques externes</strong></td>
+              <td>
+                <ul class="chapitre-liste">
+                  <li>Réalisation de la carte paléogéographique d'une région</li>
+                  <li>Reconstitution de l'histoire géologique d'une région
+                    sédimentaire tabulaire (plateau de phosphates) ou d'un
+                    bassin houiller (bassin de Jerada) et établissement des
+                    fondements de la carte géologique</li>
+                </ul>
+              </td>
+            </tr>
+            <tr class="section-scientifique">
+              <td>
+                <div class="semestre-container"> <span class="badge badge-s1">Semestre
+                    1</span> </div>
+              </td>
+              <td><strong>Unité 2 : Production de la matière organique</strong></td>
+              <td>
+                <ul class="chapitre-liste">
+                  <li>Mécanismes d'absorption de l'eau et des sels minéraux chez
+                    les plantes</li>
+                  <li>Les échanges gazeux chlorophylliens</li>
+                  <li>Production de la matière organique par les plantes</li>
+                  <li>Rôle des pigments chlorophylliens dans la captation de
+                    l'énergie lumineuse</li>
+                  <li>Les principales réactions de la photosynthèse</li>
+                  <li>Diversités des sources de la matière et de l'énergie
+                    utilisées par les êtres vivants</li>
+                </ul>
+              </td>
+            </tr>
+            <!-- Semestre 2 - CORRECTION : badge et texte sur la même ligne -->
+            <tr class="section-scientifique">
+              <td>
+                <div class="semestre-container"> <span class="badge badge-s2">Semestre
+                    2</span> </div>
+              </td>
+              <td><strong>Unité 3 : Les Communications hormonales et nerveuses</strong></td>
+              <td>
+                <ul class="chapitre-liste">
+                  <li>La communication hormonale</li>
+                  <li>La communication nerveuse</li>
+                </ul>
+              </td>
+            </tr>
+            <tr class="section-scientifique">
+              <td>
+                <div class="semestre-container"> <span class="badge badge-s2">Semestre
+                    2</span> </div>
+              </td>
+              <td><strong>Unité 4 : L'intégration neuro-hormonale</strong></td>
+              <td>
+                <ul class="chapitre-liste">
+                  <li>Régulation de la reproduction chez l'Homme</li>
+                  <li>Généralisation du concept de l'intégration neuro-hormonale</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Section Sciences Mathématiques -->
+      <div class="table-container">
+        <h3 style="color: #3498db; margin: 1rem; padding-top: 1rem;">🧮 Série
+          Sciences Mathématiques</h3>
+        <table class="programme-table">
+          <thead>
+            <tr>
+              <th>Semestre</th>
+              <th>Unité à enseigner</th>
+              <th>Chapitres à enseigner</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Semestre 1 -->
+            <tr class="section-maths">
+              <td>
+                <div class="semestre-container"> <span class="badge badge-s1">Semestre
+                    1</span> </div>
+              </td>
+              <td><strong>Unité 1 : Phénomènes géologiques externes</strong></td>
+              <td>
+                <ul class="chapitre-liste">
+                  <li>Réalisation de la carte paléogéographique d'une région</li>
+                  <li>Reconstitution de l'histoire géologique d'une région
+                    sédimentaire tabulaire</li>
+                </ul>
+              </td>
+            </tr>
+            <!-- Semestre 2 -->
+            <tr class="section-maths">
+              <td>
+                <div class="semestre-container"> <span class="badge badge-s2">Semestre
+                    2</span> </div>
+              </td>
+              <td><strong>Nature de l'information génétique et mécanisme de son
+                  expression – Le génie génétique</strong></td>
+              <td>
+                <ul class="chapitre-liste">
+                  <li> Notion de l'information génétique&nbsp;<a href="file:///E:/site-svt/pdf/Premi%C3%A8re-bac/1bac-sc-math/Nature%20et%20expression%20de%20l%27%20information%20g%C3%A9n%C3%A9tique-G%C3%A9nie%20g%C3%A9n%C3%A9tique/Notion%20de%20l%27%20information%20g%C3%A9n%C3%A9tique/Nature%20du%20materiel%20h%C3%A9riditaire%202-Omar-openoffice.pdf">PDF</a>
+                  </li>
+                  <li>Mécanisme de l'expression de l'information génétique :
+                    étapes de la synthèse des protéines <a href="file:///E:/site-svt/pdf/Premi%C3%A8re-bac/1bac-sc-math/Nature%20et%20expression%20de%20l%27%20information%20g%C3%A9n%C3%A9tique-G%C3%A9nie%20g%C3%A9n%C3%A9tique/M%C3%A9canisme%20de%20l%27%20expression%20de%20l%27%20information%20g%C3%A9n%C3%A9tique/Expression%20du%20materiel%20g%C3%A9n%C3%A9tique-cours%20Omar3.pdf">PDF</a></li>
+                  <li>Le génie génétique: ses principes et ses techniques&nbsp;<a
+                      href="file:///E:/site-svt/pdf/Premi%C3%A8re-bac/1bac-sc-math/Nature%20et%20expression%20de%20l%27%20information%20g%C3%A9n%C3%A9tique-G%C3%A9nie%20g%C3%A9n%C3%A9tique/G%C3%A9nie%20g%C3%A9n%C3%A9tique/G%C3%A9nie%20g%C3%A9n%C3%A9tique-Cours%20propos%C3%A9-Omar.pdf">PDF</a></li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Section Lettres -->
+      <div class="table-container">
+        <h3 style="color: #f1c40f; margin: 1rem; padding-top: 1rem;">📖 Section
+          Lettres et Sciences humaines</h3>
+        <table class="programme-table">
+          <thead>
+            <tr>
+              <th>Semestre</th>
+              <th>Unité à enseigner</th>
+              <th>Chapitres à enseigner</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Semestre 1 -->
+            <tr class="section-lettres">
+              <td>
+                <div class="semestre-container"> <span class="badge badge-s1">Semestre
+                    1</span> </div>
+              </td>
+              <td><strong>Unité 1 : La reproduction chez l'Homme</strong></td>
+              <td>
+                <ul class="chapitre-liste">
+                  <li>Physiologie de l'appareil génital de l'homme</li>
+                  <li>Physiologie de l'appareil génital de la femme</li>
+                  <li>De la fécondation à la naissance</li>
+                  <li>La régulation des naissances</li>
+                  <li>Les maladies sexuellement transmissibles</li>
+                </ul>
+              </td>
+            </tr>
+            <!-- Semestre 2 -->
+            <tr class="section-lettres">
+              <td>
+                <div class="semestre-container"> <span class="badge badge-s2">Semestre
+                    2</span> </div>
+              </td>
+              <td><strong>Unité 2 : L'hérédité chez l'Homme</strong></td>
+              <td>
+                <ul class="chapitre-liste">
+                  <li>Rôle de la méiose et de la fécondation dans la répartition
+                    et le brassage des chromosomes</li>
+                  <li>Transmission des caractères héréditaires d'une génération
+                    à une autre</li>
+                  <li>Quelques anomalies chromosomiques chez l'Homme</li>
+                  <li>Notion de mutation</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Note d'information -->
+      <div class="info-note">
+        <h4 style="margin-top: 0; color: #856404;">📌 Note importante</h4>
+        <p>Les liens marqués <span class="pdf-link" style="display: inline-block; margin: 0;">📄
+            PDF</span> permettent de télécharger les cours complets au format
+          PDF.</p>
+        <p style="margin-bottom: 0; font-size: 0.9rem;">Pour accéder aux
+          ressources, placez vos fichiers PDF dans le dossier "pdf/" à la racine
+          du site.</p>
+      </div>
+    </main>
+    <footer>
+      <p>© 2025 - Programme SVT Maroc. Tous droits réservés.</p>
+      <p style="font-size: 0.9rem; opacity: 0.8;">Conforme au programme officiel
+        du ministère de l'Éducation nationale du Maroc</p>
+    </footer>
+    <script>
+        // Marquer le lien actif dans la navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop();
+            document.querySelectorAll('nav a').forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.style.backgroundColor = '#FFAE00';
+                    link.style.color = '#1e3c72';
+                }
+            });
+        });
+    </script>
+  </body>
+</html>

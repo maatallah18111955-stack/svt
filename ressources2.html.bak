@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ressources PDF - SVT Maroc</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Styles spécifiques pour la page des ressources */
+        :root {
+           
+            --primary-green: #27ae60;
+            --accent-orange: #FFAE00;
+            --bg-light: #f8f9fa;
+           --primary-blue: #1e3c72;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* En-tête et navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: white;
+            padding: 2rem 2rem 0 2rem;
+        }
+
+        header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.2rem;
+            color: white;
+        }
+
+        .sous-titre {
+            color: rgba(255, 255, 255, 0.9);
+            font-style: italic;
+            margin: 0 0 1rem 0;
+        }
+
+        nav {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 0.8rem 0;
+            margin-top: 1rem;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--accent-orange);
+            color: var(--primary-blue);
+        }
+
+        nav ul li a[href="ressources.html"] {
+            background-color: var(--accent-orange);
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        /* Contenu principal */
+        main {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-blue);
+            margin: 2rem 0;
+            font-size: 2rem;
+            border-bottom: 3px solid var(--primary-green);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Onglets de navigation */
+        .niveau-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 1rem 2rem;
+            border: none;
+            background: white;
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-green);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-green);
+        }
+
+        /* Contenu des onglets */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Grille de ressources */
+        .ressources-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .section-carte {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .section-carte:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-titre {
+            color: var(--primary-blue);
+            border-bottom: 3px solid var(--primary-green);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sous-section {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-green);
+        }
+
+        .sous-section h4 {
+            color: var(--primary-green);
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge-semestre {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-s1 {
+            background: #27ae60;
+        }
+
+        .badge-s2 {
+            background: #e67e22;
+        }
+
+        .liste-pdf {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .liste-pdf li {
+            margin-bottom: 0.8rem;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+            transition: background-color 0.3s;
+        }
+
+        .liste-pdf li:hover {
+            background-color: #e8f4f8;
+        }
+
+        .pdf-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            gap: 10px;
+        }
+
+        .pdf-link:hover .pdf-nom {
+            color: var(--primary-green);
+        }
+
+        .pdf-info {
+            flex: 1;
+        }
+
+        .pdf-nom {
+            font-weight: 600;
+            color: var(--primary-blue);
+            display: block;
+            margin-bottom: 0.2rem;
+            transition: color 0.3s;
+        }
+
+        .pdf-chemin {
+            font-size: 0.75rem;
+            color: #6c757d;
+            display: block;
+            font-family: monospace;
+        }
+
+        .pdf-badge {
+            background: var(--primary-green);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .info-note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        /* Version mobile */
+        @media screen and (max-width: 768px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            main {
+                padding: 0 1rem;
+            }
+
+            .ressources-container {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-btn {
+                width: 100%;
+                padding: 0.8rem;
+            }
+        }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Sciences de la Vie et de la Terre</h1>
+      <p class="sous-titre">Programme marocain - Toutes les ressources PDF</p>
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="premiere-bac.html">Première Bac</a></li>
+          <li><a href="deuxieme-bac.html">Deuxième Bac</a></li>
+          <li><a href="ressources.html">Ressources PDF</a></li>
+          <li><a href="tronc-commun.html">Tronc commun</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <h1>📚 TOUTES LES RESSOURCES PDF</h1>
+      <div class="niveau-tabs" style="background-color: white;"> <button class="tab-btn active"
+
+          id="btn-tronc-commun" onclick="showTab('tronc-commun')">📘 Tronc
+          commun</button> <button class="tab-btn" id="btn-premiere-bac" onclick="showTab('premiere-bac')">📗
+          Première Bac</button> <button class="tab-btn" id="btn-deuxieme-bac"
+
+          onclick="showTab('deuxieme-bac')">📕 Deuxième Bac</button> </div>
+      <!-- ======================================== -->
+      <!-- CONTENU PREMIERE BAC -->
+      <!-- ======================================== -->
+      <div id="premiere-bac" class="tab-content">
+        <h3 style="color: #27ae60;">📗 Première Bac</h3>
+        <div class="ressources-container">
+          <!-- Section Sciences Expérimentales -->
+          <div class="section-carte">
+            <h3 class="section-titre">🔬 Sciences Expérimentales</h3>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s1">S1</span> Unité 1 :
+                Phénomènes géologiques externes</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/premiere-bac/scientifique/s1/carte-paleogeographique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Réalisation
+                        de la carte paléogéographique d'une région <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">scientifique/s1/carte-paleogeographique.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/scientifique/s1/histoire-geologique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Reconstitution
+                        de l'histoire géologique d'une région sédimentaire <span
+
+                          class="pdf-badge">PDF</span></span> <span class="pdf-chemin">scientifique/s1/histoire-geologique.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s1">S1</span> Unité 2 :
+                Production de la matière organique</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/premiere-bac/scientifique/s1/absorption-eau-sels.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Mécanismes
+                        d'absorption de l'eau et des sels minéraux <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">scientifique/s1/absorption-eau-sels.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/scientifique/s1/echanges-gazeux.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Les
+                        échanges gazeux chlorophylliens <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">scientifique/s1/echanges-gazeux.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/scientifique/s1/production-matiere-organique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Production
+                        de la matière organique par les plantes <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">scientifique/s1/production-matiere-organique.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/scientifique/s1/pigments-chlorophylliens.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Rôle
+                        des pigments chlorophylliens <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">scientifique/s1/pigments-chlorophylliens.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/scientifique/s1/photosynthese.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Les
+                        principales réactions de la photosynthèse <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">scientifique/s1/photosynthese.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/scientifique/s1/sources-matiere-energie.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Diversité
+                        des sources de matière et d'énergie <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">scientifique/s1/sources-matiere-energie.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s2">S2</span> Unité 3 : Les
+                communications hormonales et nerveuses</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/premiere-bac/scientifique/s2/communication-hormonale.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">La
+                        communication hormonale <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">scientifique/s2/communication-hormonale.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/scientifique/s2/communication-nerveuse.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">La
+                        communication nerveuse <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">scientifique/s2/communication-nerveuse.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s2">S2</span> Unité 4 :
+                L'intégration neuro-hormonale</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/premiere-bac/scientifique/s2/regulation-reproduction.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Régulation
+                        de la reproduction chez l'Homme <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">scientifique/s2/regulation-reproduction.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/scientifique/s2/integration-neuro-hormonale.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Généralisation
+                        du concept d'intégration neuro-hormonale <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">scientifique/s2/integration-neuro-hormonale.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+          </div>
+          <!-- Section Sciences Mathématiques -->
+          <div class="section-carte">
+            <h3 class="section-titre">🧮 Sciences Mathématiques</h3>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s1">S1</span> Unité 1 :
+                Phénomènes géologiques externes</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/premiere-bac/maths/s1/carte-paleogeographique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Réalisation
+                        de la carte paléogéographique d'une région <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">maths/s1/carte-paleogeographique.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/maths/s1/histoire-geologique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Reconstitution
+                        de l'histoire géologique d'une région sédimentaire <span
+
+                          class="pdf-badge">PDF</span></span> <span class="pdf-chemin">maths/s1/histoire-geologique.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s2">S2</span> Nature de
+                l'information génétique et mécanisme de son expression</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/premiere-bac/maths/s2/information-genetique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Notion
+                        de l'information génétique <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">maths/s2/information-genetique.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/maths/s2/expression-genetique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Mécanisme
+                        de l'expression de l'information génétique <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">maths/s2/expression-genetique.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/maths/s2/genie-genetique.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Le génie
+                        génétique - Principes et techniques <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">maths/s2/genie-genetique.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+          </div>
+          <!-- Section Lettres -->
+          <div class="section-carte">
+            <h3 class="section-titre">📖 Lettres et Sciences humaines</h3>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s1">S1</span> Unité 1 : La
+                reproduction chez l'Homme</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/premiere-bac/lettres/s1/physiologie-homme.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Physiologie
+                        de l'appareil génital de l'homme <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">lettres/s1/physiologie-homme.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/lettres/s1/physiologie-femme.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Physiologie
+                        de l'appareil génital de la femme <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">lettres/s1/physiologie-femme.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/lettres/s1/fecondation-naissance.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">De
+                        la fécondation à la naissance <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">lettres/s1/fecondation-naissance.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/lettres/s1/regulation-naissances.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">La
+                        régulation des naissances <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">lettres/s1/regulation-naissances.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/lettres/s1/mst.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Maladies
+                        sexuellement transmissibles <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">lettres/s1/mst.pdf</span> </span>
+                  </a> </li>
+              </ul>
+            </div>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s2">S2</span> Unité 2 :
+                L'hérédité chez l'Homme</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/premiere-bac/lettres/s2/meiose-fecondation.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Rôle
+                        de la méiose et de la fécondation <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">lettres/s2/meiose-fecondation.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/lettres/s2/transmission-hereditaire.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Transmission
+                        des caractères héréditaires <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">lettres/s2/transmission-hereditaire.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/lettres/s2/anomalies-chromosomiques.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Anomalies
+                        chromosomiques chez l'Homme <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">lettres/s2/anomalies-chromosomiques.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/premiere-bac/lettres/s2/mutation.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Notion de
+                        mutation <span class="pdf-badge">PDF</span></span> <span
+
+                        class="pdf-chemin">lettres/s2/mutation.pdf</span> </span>
+                  </a> </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ======================================== -->
+      <!-- CONTENU DEUXIEME BAC -->
+      <!-- ======================================== -->
+      <div id="deuxieme-bac" class="tab-content">
+        <h3 style="color: #27ae60;">📕 Deuxième Bac</h3>
+        <div class="ressources-container">
+          <!-- Section SVT -->
+          <div class="section-carte">
+            <h3 class="section-titre">🧬 Sciences de la Vie et de la Terre (SVT)</h3>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s1">S1</span> Unité 1 :
+                Consommation de la matière organique et flux d'énergie</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/deuxieme-bac/svt/s1/liberation-energie.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Les réactions
+                        responsables de la libération de l'énergie <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">svt/s1/liberation-energie.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/svt/s1/muscle-energie.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Rôle du
+                        muscle strié squelettique dans la conversion de
+                        l'énergie <span class="pdf-badge">PDF</span></span> <span
+
+                        class="pdf-chemin">svt/s1/muscle-energie.pdf</span> </span>
+                  </a> </li>
+              </ul>
+            </div>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s1">S1</span> Unité 2 :
+                Nature et mécanisme de l'expression du matériel génétique</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/deuxieme-bac/svt/s1/information-genetique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Notion
+                        de l'information génétique <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">svt/s1/information-genetique.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/svt/s1/expression-genetique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Mécanisme
+                        de l'expression de l'information génétique <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">svt/s1/expression-genetique.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/svt/s1/genie-genetique.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Le génie
+                        génétique - Principes et techniques <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">svt/s1/genie-genetique.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s1">S1</span> Unité 3 :
+                Transfert de l'information génétique - Génétique humaine</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/deuxieme-bac/svt/s1/transfert-information-genetique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Transfert
+                        de l'information génétique au cours de la reproduction
+                        sexuée <span class="pdf-badge">PDF</span></span> <span
+
+                        class="pdf-chemin">svt/s1/transfert-information-genetique.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/svt/s1/lois-statistiques.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Les lois
+                        statistiques de la transmission des caractères
+                        héréditaires <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">svt/s1/lois-statistiques.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/svt/s1/genetique-humaine.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">La génétique
+                        humaine <span class="pdf-badge">PDF</span></span> <span
+
+                        class="pdf-chemin">svt/s1/genetique-humaine.pdf</span> </span>
+                  </a> </li>
+              </ul>
+            </div>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s2">S2</span> Unité 4 : La
+                génétique des populations</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/deuxieme-bac/svt/s2/equilibre-population.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Équilibre
+                        de la population <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">svt/s2/equilibre-population.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/svt/s2/facteurs-variation.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Les facteurs
+                        de variation de la population <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">svt/s2/facteurs-variation.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/svt/s2/criteres-espece.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Les critères
+                        spécifiques de l'espèce <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">svt/s2/criteres-espece.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s2">S2</span> Unité 5 :
+                L'immunologie</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/deuxieme-bac/svt/s2/soi-non-soi.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Notions du
+                        soi et du non-soi <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">svt/s2/soi-non-soi.pdf</span> </span>
+                  </a> </li>
+                <li> <a href="pdf/deuxieme-bac/svt/s2/defenses-non-specifiques.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Les
+                        défenses non spécifiques <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">svt/s2/defenses-non-specifiques.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/svt/s2/immunite-specifique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Immunité
+                        spécifique <span class="pdf-badge">PDF</span></span> <span
+
+                        class="pdf-chemin">svt/s2/immunite-specifique.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/svt/s2/dereglements-immunitaires.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Les
+                        dérèglements du système immunitaire <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">svt/s2/dereglements-immunitaires.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s2">S2</span> Unité 6 : Les
+                phénomènes géologiques accompagnant la formation des chaînes de
+                montagnes</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/deuxieme-bac/svt/s2/chaines-montagnes.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Les chaînes
+                        de montagnes récentes et leur relation avec la
+                        tectonique des plaques <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">svt/s2/chaines-montagnes.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/svt/s2/deformations-tectoniques.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Nature
+                        des déformations tectoniques <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">svt/s2/deformations-tectoniques.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/svt/s2/metamorphisme.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Le
+                        métamorphisme et sa relation avec la tectonique des
+                        plaques <span class="pdf-badge">PDF</span></span> <span
+
+                        class="pdf-chemin">svt/s2/metamorphisme.pdf</span> </span>
+                  </a> </li>
+                <li> <a href="pdf/deuxieme-bac/svt/s2/granitisation.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">La
+                        granitisation et sa relation avec le métamorphisme <span
+
+                          class="pdf-badge">PDF</span></span> <span class="pdf-chemin">svt/s2/granitisation.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/svt/s2/bilan-geologique.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Bilan :
+                        Relation des phénomènes géologiques avec la tectonique
+                        des plaques <span class="pdf-badge">PDF</span></span> <span
+
+                        class="pdf-chemin">svt/s2/bilan-geologique.pdf</span> </span>
+                  </a> </li>
+              </ul>
+            </div>
+          </div>
+          <!-- Section Sciences Physiques -->
+          <div class="section-carte">
+            <h3 class="section-titre">⚗️ Sciences Physiques</h3>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s1">S1</span> Unité 1 :
+                Consommation de la matière organique et flux d'énergie</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/deuxieme-bac/physique/s1/liberation-energie.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Les
+                        réactions responsables de la libération de l'énergie <span
+
+                          class="pdf-badge">PDF</span></span> <span class="pdf-chemin">physique/s1/liberation-energie.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/physique/s1/muscle-energie.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Rôle
+                        du muscle strié squelettique dans la conversion de
+                        l'énergie <span class="pdf-badge">PDF</span></span> <span
+
+                        class="pdf-chemin">physique/s1/muscle-energie.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s1">S1</span> Unité 2 :
+                Nature et mécanisme de l'expression du matériel génétique</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/deuxieme-bac/physique/s1/information-genetique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Notion
+                        de l'information génétique <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">physique/s1/information-genetique.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/physique/s1/expression-genetique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Mécanisme
+                        de l'expression de l'information génétique <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">physique/s1/expression-genetique.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/physique/s1/genie-genetique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Le
+                        génie génétique - Principes et techniques <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">physique/s1/genie-genetique.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s2">S2</span> Unité 3 :
+                Utilisation des matières organiques et inorganiques</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/deuxieme-bac/physique/s2/ordures-menageres.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Les
+                        ordures ménagères issues de l'utilisation des matières
+                        organiques <span class="pdf-badge">PDF</span></span> <span
+
+                        class="pdf-chemin">physique/s2/ordures-menageres.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/physique/s2/pollutions.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Les
+                        pollutions liées à la consommation des matières
+                        énergétiques <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">physique/s2/pollutions.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/physique/s2/matieres-radioactives.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Les
+                        matières radioactives et l'énergie nucléaire <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">physique/s2/matieres-radioactives.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/physique/s2/controle-qualite.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Contrôle
+                        de la qualité et de la salubrité des milieux naturels <span
+
+                          class="pdf-badge">PDF</span></span> <span class="pdf-chemin">physique/s2/controle-qualite.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s2">S2</span> Unité 4 : Les
+                phénomènes géologiques accompagnant la formation des chaînes de
+                montagnes</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/deuxieme-bac/physique/s2/deformations-tectoniques.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Nature
+                        des déformations tectoniques <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">physique/s2/deformations-tectoniques.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/physique/s2/metamorphisme.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Le
+                        métamorphisme et sa relation avec la tectonique des
+                        plaques <span class="pdf-badge">PDF</span></span> <span
+
+                        class="pdf-chemin">physique/s2/metamorphisme.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/physique/s2/granitisation.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">La
+                        granitisation et sa relation avec le métamorphisme <span
+
+                          class="pdf-badge">PDF</span></span> <span class="pdf-chemin">physique/s2/granitisation.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/physique/s2/bilan-geologique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Bilan
+                        : Relation des phénomènes géologiques avec la tectonique
+                        des plaques <span class="pdf-badge">PDF</span></span> <span
+
+                        class="pdf-chemin">physique/s2/bilan-geologique.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+          </div>
+          <!-- Section Sciences Mathématiques -->
+          <div class="section-carte">
+            <h3 class="section-titre">📐 Sciences Mathématiques</h3>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s1">S1</span> Unité 1 :
+                Transfert de l'information génétique - Génétique humaine</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/deuxieme-bac/maths/s1/transfert-information-genetique.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Transfert
+                        de l'information génétique au cours de la reproduction
+                        sexuée <span class="pdf-badge">PDF</span></span> <span
+
+                        class="pdf-chemin">maths/s1/transfert-information-genetique.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/maths/s1/lois-statistiques.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Les
+                        lois statistiques de la transmission des caractères
+                        héréditaires <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">maths/s1/lois-statistiques.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/maths/s1/genetique-humaine.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">La
+                        génétique humaine <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">maths/s1/genetique-humaine.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+            <div class="sous-section">
+              <h4><span class="badge-semestre badge-s2">S2</span> Unité 2 : La
+                variation et la génétique des populations</h4>
+              <ul class="liste-pdf">
+                <li> <a href="pdf/deuxieme-bac/maths/s2/biometrie.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Étude
+                        quantitative de la variation (la biométrie) <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">maths/s2/biometrie.pdf</span> </span>
+                  </a> </li>
+                <li> <a href="pdf/deuxieme-bac/maths/s2/equilibre-population.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Équilibre
+                        de la population <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">maths/s2/equilibre-population.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/maths/s2/facteurs-variation.pdf"
+
+                    class="pdf-link"> <span class="pdf-info"> <span class="pdf-nom">Les
+                        facteurs de variation de la population <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">maths/s2/facteurs-variation.pdf</span>
+                    </span> </a> </li>
+                <li> <a href="pdf/deuxieme-bac/maths/s2/criteres-espece.pdf" class="pdf-link">
+                    <span class="pdf-info"> <span class="pdf-nom">Les critères
+                        spécifiques de l'espèce <span class="pdf-badge">PDF</span></span>
+                      <span class="pdf-chemin">maths/s2/criteres-espece.pdf</span>
+                    </span> </a> </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <address>© 2025 - Programme SVT Maroc. Tous droits réservés.</address>
+      <p style="font-size: 0.9rem; opacity: 0.8;">Conforme au programme officiel
+        du ministère de l'Éducation nationale du Maroc</p>
+    </footer>
+    <script>
+        // Fonction pour changer d'onglet
+        function showTab(niveau) {
+            // Récupérer tous les contenus d'onglets
+            var tabs = document.querySelectorAll('.tab-content');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+
+            // Récupérer tous les boutons
+            var buttons = document.querySelectorAll('.tab-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+
+            // Afficher le contenu sélectionné
+            var selectedTab = document.getElementById(niveau);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+            }
+
+            // Activer le bouton correspondant
+            var activeButton = document.getElementById('btn-' + niveau);
+            if (activeButton) {
+                activeButton.classList.add('active');
+            }
+
+            // Garder une trace de l'onglet actif pour les futurs rechargements
+            localStorage.setItem('activeTab', niveau);
+        }
+
+        // Au chargement de la page, restaurer l'onglet actif
+        document.addEventListener('DOMContentLoaded', function() {
+            // Récupérer l'onglet actif depuis localStorage
+            var activeTab = localStorage.getItem('activeTab');
+            if (activeTab) {
+                showTab(activeTab);
+            } else {
+                // Par défaut, afficher "tronc-commun"
+                showTab('tronc-commun');
+            }
+
+            // Marquer le lien actif dans la navigation
+            var currentPage = window.location.pathname.split('/').pop();
+            var navLinks = document.querySelectorAll('nav a');
+            for (var i = 0; i < navLinks.length; i++) {
+                if (navLinks[i].getAttribute('href') === currentPage) {
+                    navLinks[i].style.backgroundColor = '#FFAE00';
+                    navLinks[i].style.color = '#1e3c72';
+                }
+            }
+        });
+    </script>
+  </body>
+</html>
