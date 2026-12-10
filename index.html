@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programme SVT Maroc</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Styles pour l'indicateur de taille (optionnel) */
+        .screen-size {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 5px;
+            font-size: 14px;
+            z-index: 1000;
+        }
+    </style>
+  </head>
+  <body>
+    <!-- Indicateur de taille d'écran -->
+    <div class="screen-size"> Taille écran : <span id="width"></span>px </div>
+    <header>
+      <h1>Sciences de la Vie et de la Terre</h1>
+      <p class="sous-titre">Programme marocain - Tronc commun, 1ère et 2ème Bac</p>
+      <nav>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="tronc-commun.html">Tronc commun</a></li>
+          <li><a href="premiere-bac.html">Première Bac</a></li>
+          <li><a href="deuxieme-bac.html">Deuxième Bac</a></li>
+          <li><a href="ressources.html">Ressources PDF</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="presentation">
+        <h2>Bienvenue sur le site pédagogique SVT</h2>
+        <p>Ce site présente l'intégralité du programme marocain de Sciences de
+          la Vie et de la Terre, organisé par niveaux, sections et semestres.
+          Conçu pour les enseignants et les élèves, il offre une vue complète et
+          structurée des contenus à enseigner.</p>
+      </section>
+      <section class="features">
+        <h2>Pourquoi ce site ?</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+          <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📚</div>
+            <h3>Programme complet</h3>
+            <p>Tous les niveaux du secondaire : Tronc commun, 1ère Bac et 2ème
+              Bac</p>
+          </div>
+          <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🔬</div>
+            <h3>Par sections</h3>
+            <p>Contenu adapté à chaque filière : Sciences, Lettres, SVT,
+              Sciences physiques</p>
+          </div>
+          <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+            <h3>Organisation claire</h3>
+            <p>Unités, chapitres et contenus détaillés pour chaque semestre</p>
+          </div>
+          <div style="text-align: center; padding: 1.5rem; background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">📥</div>
+            <h3>Ressources PDF</h3>
+            <p>Accès direct aux documents et cours téléchargeables</p>
+          </div>
+        </div>
+      </section>
+      <section class="niveaux-accueil">
+        <h2 style="grid-column: 1/-1;">Explorez par niveau</h2>
+        <div class="carte-niveau">
+          <h3>Tronc commun</h3>
+          <p><strong>Sections :</strong> Scientifique, Lettres et Sciences
+            humaines</p>
+          <p><strong>2 semestres</strong> avec des unités adaptées à chaque
+            section</p>
+          <div style="margin: 1.5rem 0; text-align: left;">
+            <p>🔬 <strong>Scientifique :</strong> Écologie, Reproduction des
+              plantes</p>
+            <p>📖 <strong>Lettres :</strong> L'eau, L'homme et l'environnement</p>
+          </div>
+          <a href="tronc-commun.html" class="btn btn-primary">Voir le programme</a>
+        </div>
+        <div class="carte-niveau">
+          <h3>Première Bac</h3>
+          <p><strong>Sections :</strong> Sciences expérimentales, Sciences
+            mathématiques, Lettres</p>
+          <p><strong>2 semestres</strong> avec des unités adaptées à chaque
+            section</p>
+          <div style="margin: 1.5rem 0; text-align: left;">
+            <p>🌍 <strong>Sciences exp :</strong> Géologie, Photosynthèse,
+              Neuro-hormonal</p>
+            <p>🧬 <strong>Sciences math :</strong> Génétique, Information
+              génétique</p>
+            <p>👤 <strong>Lettres :</strong> Reproduction humaine, Hérédité</p>
+          </div>
+          <a href="premiere-bac.html" class="btn btn-primary">Voir le programme</a>
+        </div>
+        <div class="carte-niveau">
+          <h3>Deuxième Bac</h3>
+          <p><strong>Sections :</strong> SVT, Sciences physiques, Sciences
+            mathématiques</p>
+          <p><strong>2 semestres</strong> avec des unités adaptées à chaque
+            section</p>
+          <div style="margin: 1.5rem 0; text-align: left;">
+            <p>⚡ <strong>SVT :</strong> Énergie,Génétique(3
+              unités),Immunologie, Géologie</p>
+            <p>🧪 <strong>Sc. physiques :</strong>
+              Enegie,Génétique,Pollution,Géologie</p>
+            <p>📊 <strong>Sc. math :</strong> Génétique(2 unités)</p>
+          </div>
+          <a href="deuxieme-bac.html" class="btn btn-primary">Voir le programme</a>
+        </div>
+      </section>
+      <section class="presentation" style="margin-top: 3rem;">
+        <h2>Programme officiel marocain</h2>
+        <p>Ce site est basé sur le programme officiel du ministère de
+          l'Éducation nationale du Maroc. Tous les contenus sont conformes aux
+          directives pédagogiques en vigueur.</p>
+        <div style="text-align: center; margin-top: 2rem;"> <a href="ressources.html"
+
+            class="btn btn-secondary" target="_top">Accéder aux ressources PDF</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>© 2025 - Programme SVT Maroc</p>
+    </footer>
+    <script>
+        // Script pour afficher la taille de l'écran
+        function afficherTaille() {
+            document.getElementById('width').textContent = window.innerWidth;
+        }
+        window.addEventListener('resize', afficherTaille);
+        afficherTaille();
+    </script>
+    <style>
+        /* Styles supplémentaires pour que la page soit fonctionnelle même sans le fichier CSS externe */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72, #27ae60);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        h1 {
+            background: white;
+            color: #1e3c72;
+            padding: 1rem;
+            margin: 0 0 1rem 0;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+        }
+        
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .presentation {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #27ae60;
+            padding-bottom: 0.5rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cartes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .carte-niveau {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .carte-niveau h3 {
+            color: #27ae60;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .details {
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #1e3c72;
+            color: white;
+        }
+        
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        @media screen and (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            main {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+  </body>
+</html>
